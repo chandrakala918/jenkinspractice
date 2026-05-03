@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trip Package Booking</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      margin-top: 10px;
+      display: block;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #e9f7ef;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Trip Package</h2>
+
+  <label>Destination</label>
+  <select id="destination">
+    <option value="2000">Goa - ₹2000/day</option>
+    <option value="3000">Manali - ₹3000/day</option>
+    <option value="4000">Dubai - ₹4000/day</option>
+  </select>
+
+  <label>Start Date</label>
+  <input type="date" id="startDate">
+
+  <label>End Date</label>
+  <input type="date" id="endDate">
+
+  <label>Number of Travelers</label>
+  <input type="number" id="travelers" min="1" value="1">
+
+  <button onclick="calculateTrip()">Calculate Price</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculateTrip() {
+    const pricePerDay = parseInt(document.getElementById("destination").value);
+    const startDate = new Date(document.getElementById("startDate").value);
+    const endDate = new Date(document.getElementById("endDate").value);
+    const travelers = parseInt(document.getElementById("travelers").value);
+
+    if (!startDate || !endDate || isNaN(travelers)) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    const timeDiff = endDate - startDate;
+    const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+    if (days <= 0) {
+      alert("End date must be after start date");
+      return;
+    }
+
+    const totalCost = days * pricePerDay * travelers;
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+      <strong>Trip Summary:</strong><br>
+      Days: ${days} <br>
+      Travelers: ${travelers} <br>
+      Price per day: ₹${pricePerDay} <br>
+      <hr>
+      <strong>Total Cost: ₹${totalCost}</strong>
+    `;
+  }
+</script>
+
+</body>
+</html>
